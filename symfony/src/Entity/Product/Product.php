@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Entity;
+namespace App\Entity\Product;
 
-use App\Repository\ProductRepository;
+use App\Entity\Test\Test;
+use App\Entity\User\User;
+use App\Repository\Product\ProductRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use JsonSerializable;
@@ -26,7 +28,10 @@ class Product implements JsonSerializable
     private ?string $price = null;
 
     #[ORM\ManyToOne(targetEntity: Test::class, inversedBy: 'products')]
-    private Test $test;
+    private ?Test $test = null;
+
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'products')]
+    private ?User $user = null;
 
     /**
      * @return int|null
@@ -94,22 +99,39 @@ class Product implements JsonSerializable
     }
 
     /**
-     * @return Test
+     * @return Test|null
      */
-    public function getTest(): Test
+    public function getTest(): ?Test
     {
         return $this->test;
     }
 
     /**
-     * @param Test $test
+     * @param Test|null $test
      * @return $this
      */
-    public function setTest(Test $test): static
+    public function setTest(?Test $test): static
     {
         $this->test = $test;
 
         return $this;
+    }
+
+    /**
+     * @return User|null
+     */
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    /**
+     * @param User|null $user
+     * @return void
+     */
+    public function setUser(?User $user): void
+    {
+        $this->user = $user;
     }
 
     /**
@@ -121,7 +143,10 @@ class Product implements JsonSerializable
             'id'          => $this->id,
             'name'        => $this->name,
             'description' => $this->description,
-            'price'       => $this->price
+            'price'       => $this->price,
+            'test'        => $this->test,
+            'user'        => $this->user
         ];
     }
+
 }

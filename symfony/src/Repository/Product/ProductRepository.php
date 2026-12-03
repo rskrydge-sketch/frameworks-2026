@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Repository;
+namespace App\Repository\Product;
 
-use App\Entity\Product;
+use App\Entity\Product\Product;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -72,6 +72,43 @@ class ProductRepository extends ServiceEntityRepository
         }
 
         return $queryBuilder;
+    }
+
+    /**
+     * @param Product $product
+     * @return Product
+     */
+    public function persist(Product $product): Product
+    {
+        $this->getEntityManager()->persist($product);
+
+        return $product;
+    }
+
+    /**
+     * @param Product $product
+     * @param bool $isPersist
+     * @return Product
+     */
+    public function save(Product $product, bool $isPersist = true): Product
+    {
+        if ($isPersist) {
+            $this->persist($product);
+        }
+
+        $this->getEntityManager()->flush();
+
+        return $product;
+    }
+
+    /**
+     * @param Product $product
+     * @return void
+     */
+    public function delete(Product $product): void
+    {
+        $this->getEntityManager()->remove($product);
+        $this->getEntityManager()->flush();
     }
 
 }
